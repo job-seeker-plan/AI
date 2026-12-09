@@ -14,11 +14,28 @@ class FinancialRecordInput(BaseModel):
     balance: int
     credit_score: int | None = None
     income: int = 0
+    # 가계부 카테고리 기반 월별 업종 지출(BE의 PlannerService.monthlyRecordsFromTransactions
+    # 참고). 구버전 수기입력 기록에는 없을 수 있어 기본값 0.
+    dining_spend: int = 0
+    transport_spend: int = 0
+    payment_spend: int = 0
+    shopping_spend: int = 0
+    leisure_spend: int = 0
 
 
 class FeatureImpact(BaseModel):
     feature: str
-    impact: float
+    description: str
+    impact_won: int
+    direction: str
+
+
+class CategoryComparison(BaseModel):
+    category: str
+    label: str
+    average_won: int
+    current_won: int
+    status: str  # up | down | flat | new
 
 
 class SpendingPredictionResponse(BaseModel):
@@ -27,6 +44,12 @@ class SpendingPredictionResponse(BaseModel):
     recent_average_spend: int
     baseline_last_month_spend: int
     feature_importance: list[FeatureImpact]
+    # 내 과거 몇 달 상태에서의 AI 예상 지출(화면의 "내 과거 기준"). 개인 기준 설명을 못 만들면 None.
+    personal_baseline_spend: int | None = None
+    # "내 평소 평균 -> 이번 달" 항목별 비교(가계부 숫자 기반). current_month_estimated면 이번 달 값은
+    # 남은 날짜를 평소 하루 평균으로 채운 추정치.
+    category_comparison: list["CategoryComparison"] = []
+    current_month_estimated: bool = False
 
 
 class PatternSignals(BaseModel):
