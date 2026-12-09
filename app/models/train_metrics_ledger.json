@@ -1,0 +1,23 @@
+{
+  "ledger_only": {
+    "n_features": 21,
+    "two_stage_model": {
+      "mae": 39963.23812834417,
+      "rmse": 94428.4515706672,
+      "mape_unreliable_due_to_zeros": 272320.6992945805
+    },
+    "classifier_f1": 0.9704299783809752,
+    "nonzero_only": {
+      "mae": 84595.63401122668,
+      "rmse": 137497.92190848547,
+      "mape_unreliable_due_to_zeros": 49.759848510506295,
+      "n_rows": 41562
+    }
+  },
+  "compared_to_tier1_with_category": {
+    "mae": 39650.75387264008,
+    "rmse": 93359.18148633328,
+    "mape_unreliable_due_to_zeros": 270268.7174728692
+  },
+  "note": "기존 하이퍼파라미터 재사용, 동일 유저 분할/테스트셋"
+}

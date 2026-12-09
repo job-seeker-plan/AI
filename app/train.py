@@ -85,13 +85,22 @@ TIER3_OFFLINE_ONLY_COLUMNS = TIER2_BE_SCHEMA_COLUMNS + [
     "online_ratio", "cash_service_used",
 ] + CATEGORY_SPEND_COLS + [f"{c}_ratio" for c in CATEGORY_SPEND_COLS] + [f"{c}_growth_rate" for c in CATEGORY_SPEND_COLS]
 
+# 2026-12-08 - BE가 가계부 카테고리(식비/교통/주거+통신/쇼핑/여가)를 실시간으로 집계해
+# 보내도록 수정됨(PlannerService.monthlyRecordsFromTransactions). tier3는 인구통계·할부·
+# RP·온라인비중처럼 여전히 BE가 못 주는 필드까지 섞여 있어 그대로 배포할 수 없으므로,
+# tier1(즉시 반영 가능)에 "카테고리별 지출" 피처만 얹은 tier를 별도로 만든다 - 이제 실제로
+# 반영 가능한 피처만 모은 배포용 tier.
+TIER1_WITH_CATEGORY_COLUMNS = TIER1_IMMEDIATE_COLUMNS + CATEGORY_SPEND_COLS \
+    + [f"{c}_ratio" for c in CATEGORY_SPEND_COLS] + [f"{c}_growth_rate" for c in CATEGORY_SPEND_COLS]
+
 TIERS = {
     "tier0_baseline": TIER0_BASELINE_COLUMNS,
     "tier1_immediate": TIER1_IMMEDIATE_COLUMNS,
+    "tier1_with_category": TIER1_WITH_CATEGORY_COLUMNS,
     "tier2_be_schema_change_needed": TIER2_BE_SCHEMA_COLUMNS,
     "tier3_offline_only": TIER3_OFFLINE_ONLY_COLUMNS,
 }
-DEPLOY_TIER = "tier1_immediate"
+DEPLOY_TIER = "tier1_with_category"
 
 LAG_FEATURE_COLS = ["spend_lag_1", "spend_2m_avg", "spend_3m_avg", "spend_growth_rate", "bill_to_spend_ratio"]
 
@@ -296,9 +305,10 @@ def main() -> None:
         "deploy_tier": DEPLOY_TIER,
         "tier_definitions": {
             "tier0_baseline": "기존 배포 피처 그대로",
-            "tier1_immediate": "한도대비 부담률 추가 - BE 스키마 변경 없이 즉시 배포 (spend_predictor.pkl에 이 tier 저장)",
+            "tier1_immediate": "한도대비 부담률 추가 - BE 스키마 변경 없이 즉시 배포 가능했던 이전 버전",
+            "tier1_with_category": "가계부 카테고리별 지출(식비/교통/주거+통신/쇼핑/여가) 추가 - BE가 실시간 집계해 보내도록 수정됨(2026-12-08), 현재 배포 tier (spend_predictor.pkl에 이 tier 저장)",
             "tier2_be_schema_change_needed": "01번 정적 인구통계 추가 - BE의 FinancialRecordInput 확장 필요, 오프라인 검증만",
-            "tier3_offline_only": "03번 업종별 소비/이용행태 추가 - 실서비스는 사용자가 총액만 입력하는 구조라 반영 불가, 오프라인 잠재력 지표",
+            "tier3_offline_only": "03번 할부/RP/온라인비중 등 추가 - 실서비스는 카드사 자동연동이 없어 반영 불가, 오프라인 잠재력 지표",
         },
         "n_train_rows": int(len(train_df)),
         "n_test_rows": int(len(test_df)),

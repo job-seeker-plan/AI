@@ -3,7 +3,7 @@
     "baseline_last_month": {
       "mae": 42221.48868270259,
       "rmse": 101247.26200363129,
-      "mape_unreliable_due_to_zeros": 283210.58908507635
+      "mape_unreliable_due_to_zeros": 283210.5890850763
     },
     "baseline_3m_avg": {
       "mae": 44429.94455212735,
@@ -15,81 +15,97 @@
     "tier0_baseline": {
       "n_features": 12,
       "two_stage_model": {
-        "mae": 39823.466774283195,
-        "rmse": 93846.50230642853,
-        "mape_unreliable_due_to_zeros": 269126.31466064387
+        "mae": 39858.46942038145,
+        "rmse": 93972.30828701936,
+        "mape_unreliable_due_to_zeros": 271071.0425843801
       },
-      "classifier_f1": 0.9703158451805345,
+      "classifier_f1": 0.9703823111902413,
       "nonzero_only": {
-        "mae": 84350.70114970767,
-        "rmse": 136835.80413746127,
-        "mape_unreliable_due_to_zeros": 50.76773087149389,
+        "mae": 84386.03606936244,
+        "rmse": 136951.4726272487,
+        "mape_unreliable_due_to_zeros": 50.67408584603277,
         "n_rows": 41562
       }
     },
     "tier1_immediate": {
       "n_features": 16,
       "two_stage_model": {
-        "mae": 39822.24143025181,
-        "rmse": 93778.75070462954,
-        "mape_unreliable_due_to_zeros": 270695.3879809711
+        "mae": 39831.615572502116,
+        "rmse": 93824.40911611066,
+        "mape_unreliable_due_to_zeros": 268912.03100612265
       },
-      "classifier_f1": 0.970160378946356,
+      "classifier_f1": 0.9703897103942825,
       "nonzero_only": {
-        "mae": 84312.27398606982,
-        "rmse": 136665.25173076213,
-        "mape_unreliable_due_to_zeros": 50.73843689908122,
+        "mae": 84374.07793155948,
+        "rmse": 136745.21168179935,
+        "mape_unreliable_due_to_zeros": 50.57932400790597,
+        "n_rows": 41562
+      }
+    },
+    "tier1_with_category": {
+      "n_features": 31,
+      "two_stage_model": {
+        "mae": 39650.75387264008,
+        "rmse": 93359.18148633328,
+        "mape_unreliable_due_to_zeros": 270268.7174728692
+      },
+      "classifier_f1": 0.9706342143870704,
+      "nonzero_only": {
+        "mae": 83932.39600060962,
+        "rmse": 135979.97942493693,
+        "mape_unreliable_due_to_zeros": 49.13485257888875,
         "n_rows": 41562
       }
     },
     "tier2_be_schema_change_needed": {
       "n_features": 23,
       "two_stage_model": {
-        "mae": 39752.77275974809,
-        "rmse": 93561.0631575113,
-        "mape_unreliable_due_to_zeros": 265009.32124872453
+        "mae": 39752.35377467514,
+        "rmse": 93638.11965307474,
+        "mape_unreliable_due_to_zeros": 264227.9836599998
       },
-      "classifier_f1": 0.970592126628258,
+      "classifier_f1": 0.9707128074312942,
       "nonzero_only": {
-        "mae": 84283.6364294893,
-        "rmse": 136542.55227352364,
-        "mape_unreliable_due_to_zeros": 51.03986067965813,
+        "mae": 84300.43092107358,
+        "rmse": 136639.63160709396,
+        "mape_unreliable_due_to_zeros": 50.76566616493315,
         "n_rows": 41562
       }
     },
     "tier3_offline_only": {
       "n_features": 45,
       "two_stage_model": {
-        "mae": 39531.9491413237,
-        "rmse": 92676.2077765676,
-        "mape_unreliable_due_to_zeros": 263776.6720019723
+        "mae": 39566.465424696384,
+        "rmse": 92670.08428265716,
+        "mape_unreliable_due_to_zeros": 267523.8141390292
       },
-      "classifier_f1": 0.9709179255267969,
+      "classifier_f1": 0.9708023050178651,
       "nonzero_only": {
-        "mae": 83809.99049784458,
-        "rmse": 135129.07979691977,
-        "mape_unreliable_due_to_zeros": 49.035486368353105,
+        "mae": 83803.28170742933,
+        "rmse": 134963.3502259251,
+        "mape_unreliable_due_to_zeros": 49.45100187763776,
         "n_rows": 41562
       }
     }
   },
-  "deploy_tier": "tier1_immediate",
+  "deploy_tier": "tier1_with_category",
   "tier_definitions": {
     "tier0_baseline": "기존 배포 피처 그대로",
-    "tier1_immediate": "한도대비 부담률 추가 - BE 스키마 변경 없이 즉시 배포 (spend_predictor.pkl에 이 tier 저장)",
+    "tier1_immediate": "한도대비 부담률 추가 - BE 스키마 변경 없이 즉시 배포 가능했던 이전 버전",
+    "tier1_with_category": "가계부 카테고리별 지출(식비/교통/주거+통신/쇼핑/여가) 추가 - BE가 실시간 집계해 보내도록 수정됨(2026-12-08), 현재 배포 tier (spend_predictor.pkl에 이 tier 저장)",
     "tier2_be_schema_change_needed": "01번 정적 인구통계 추가 - BE의 FinancialRecordInput 확장 필요, 오프라인 검증만",
-    "tier3_offline_only": "03번 업종별 소비/이용행태 추가 - 실서비스는 사용자가 총액만 입력하는 구조라 반영 불가, 오프라인 잠재력 지표"
+    "tier3_offline_only": "03번 할부/RP/온라인비중 등 추가 - 실서비스는 카드사 자동연동이 없어 반영 불가, 오프라인 잠재력 지표"
   },
   "n_train_rows": 377646,
   "n_test_rows": 94413,
   "n_train_users": 125882,
   "n_test_users": 31471,
   "classifier_best_params": {
-    "num_leaves": 63,
-    "n_estimators": 100,
+    "num_leaves": 15,
+    "n_estimators": 300,
     "min_child_samples": 50,
-    "max_depth": 5,
-    "learning_rate": 0.1
+    "max_depth": -1,
+    "learning_rate": 0.03
   },
   "regressor_best_params": {
     "num_leaves": 63,
