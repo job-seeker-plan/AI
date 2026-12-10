@@ -122,10 +122,10 @@ def parse_email_events(payload: EmailParseRequest, x_internal_api_key: str | Non
 
 @app.get("/hiring/season", response_model=HiringSeasonResponse)
 def hiring_season(company: str, job_family: str, x_internal_api_key: str | None = Header(default=None, alias="X-Internal-Api-Key")) -> HiringSeasonResponse:
-    """회사명+직무로 과거 채용시즌 패턴을 반환한다. SARAMIN_ACCESS_KEY 승인 전에는
-    자동으로 mock 데이터를 쓴다(hiring_pattern_pipeline.get_hiring_season 참고)."""
+    """직무(대분류 또는 세부 직무)별 요구 스킬과 회사별 비교를 반환한다. company가 "전체"가 아니면
+    그 회사의 준비 조언만 만든다(hiring_pattern_pipeline.get_hiring_season 참고)."""
     verify_internal_key(x_internal_api_key)
-    return HiringSeasonResponse(**get_hiring_season(company, job_family))
+    return HiringSeasonResponse(**get_hiring_season(job_family, company))
 
 
 @app.get("/hiring/companies", response_model=list[CompanySuggestion])

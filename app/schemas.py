@@ -123,32 +123,66 @@ class FinancialContextListResponse(BaseModel):
     contexts: list[FinancialContextItem]
 
 
-class HiringSeasonMonthly(BaseModel):
-    month: int
-    posting_count: int
-    seasonality_share: float
-
-
-class SkillTrendItem(BaseModel):
+class SkillRow(BaseModel):
     skill: str
-    count: int
+    required: int
+    preferred: int
+    stack: int = 0
+
+
+class GongchaeRecord(BaseModel):
+    start_date: str
+    end_date: str | None = None
+    source_name: str
+    source_url: str
+
+
+class ComparisonPosting(BaseModel):
+    title: str
+    posted_date: str
+    employment_type: str = ""
+    source_url: str = ""
+    requirements: list[str] = []
+    preferred: list[str] = []
+    required_keywords: list[str] = []
+    preferred_keywords: list[str] = []
+    stack_keywords: list[str] = []
+
+
+class CompanyComparison(BaseModel):
+    company: str
+    industry: str = "기타"
+    postings: list[ComparisonPosting] = []
     n_postings: int
+    composition: str
+    skills: list[SkillRow]
+    gongchae_months: str
+    recruit: str
+    gongchae: list[GongchaeRecord] = []
 
 
 class JdEvidenceItem(BaseModel):
+    company: str
     chunk_text: str
     posted_date: str
     distance: float | None = None
 
 
+class CompanyAdvice(BaseModel):
+    headline: str
+    recent: str
+    change: str
+    compare: str
+    prepare: list[str] = []
+
+
 class HiringSeasonResponse(BaseModel):
-    company: str
+    company_advice: CompanyAdvice | None = None
     job_family: str
     n_postings_analyzed: int
-    observed_windows: list[str]
-    observed_dates: list[str] = []
-    monthly_breakdown: list[HiringSeasonMonthly] = []
-    skill_trend: list[SkillTrendItem] = []
+    composition: str
+    skills: list[SkillRow] = []
+    companies: list[CompanyComparison] = []
     jd_evidence: list[JdEvidenceItem] = []
     basis: str
     caveat: str
@@ -157,6 +191,7 @@ class HiringSeasonResponse(BaseModel):
 class CompanySuggestion(BaseModel):
     company: str
     industry: str
+    available_roles: list[str] = []
 
 
 class LinkareerRecruitSearchRequest(BaseModel):
