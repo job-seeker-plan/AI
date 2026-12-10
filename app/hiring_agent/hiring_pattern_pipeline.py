@@ -77,6 +77,10 @@ COMPANY_INDUSTRY: dict[str, str] = {
     "카카오뱅크": "핀테크",
     "카카오페이": "핀테크",
     "LG전자": "전자·제조",
+    "SK하이닉스": "전자·제조",
+    "삼성전자": "전자·제조",
+    "LG디스플레이": "전자·제조",
+    "기아": "자동차",
 }
 
 
@@ -135,6 +139,12 @@ def describe_composition(postings: list[dict]) -> str:
     return " · ".join(f"{k} {c}건" for k, c in kinds.most_common()) + f" · {years}년 공고"
 
 
+def describe_recruit(postings: list[dict]) -> str:
+    """채용 방식. 제목에 공채·상하반기가 있으면 공채, 나머지는 직무별 개별 공고(수시·상시)로 센다."""
+    open_recruit = sum(bool(re.search(r"공채|공개\s?채용|상반기|하반기", p["title"])) for p in postings)
+    return f"공채 {open_recruit} · 개별 {len(postings) - open_recruit}"
+
+
 def gongchae_months(records: list[dict]) -> str:
     months = sorted({int(r["start_date"][5:7]) for r in records})
     if not months:
@@ -162,6 +172,7 @@ def build_company_comparison(by_company: dict[str, list[dict]], skills: list[str
             ],
             "n_postings": len(postings),
             "composition": describe_composition(postings),
+            "recruit": describe_recruit(postings),
             "skills": skill_rows(counts, skills),
             "gongchae_months": gongchae_months(records),
             "gongchae": records,
@@ -179,6 +190,8 @@ def _company_facts(company: str, by_company: dict[str, list[dict]]) -> dict:
     return {
         "n": len(mine),
         "composition": describe_composition(mine),
+        "recruit": describe_recruit(mine),
+        "others_recruit": describe_recruit(others),
         "yearly": [
             (y, len(group), [f"{r['skill']} {r['required'] + r['preferred']}건" for r in build_skill_table(group)[:5]])
             for y in years for group in [[p for p in mine if p["posted_date"].startswith(y)]]
@@ -236,6 +249,7 @@ JSON으로만 답하세요. 키와 내용:
 규칙:
 - 위에 있는 내용만 근거로 쓰고 새로운 숫자·스킬·시기를 만들지 마세요.
 - 공고 수가 적으면 "수집한 공고 기준"이라고 밝히고 단정하지 마세요.
+- 채용 방식(공채·수시·상시)은 쓰지 마세요. 따로 계산해 붙입니다.
 - 경력직 공고의 요건은 신입이 당장 갖춰야 할 것처럼 말하지 마세요."""
 
     try:
@@ -248,6 +262,9 @@ JSON으로만 답하세요. 키와 내용:
         data = json.loads(response.choices[0].message.content or "{}")
         advice = {key: str(data.get(key) or fallback[key]) for key in ("headline", "recent", "change", "compare")}
         advice["prepare"] = [str(x) for x in data.get("prepare") or fallback["prepare"]][:3]
+        # 채용 방식은 LLM이 거꾸로 쓴 적이 있어 코드가 센 값으로 문장을 만든다.
+        if f["recruit"] != f["others_recruit"] and any(not r.startswith("공채 0 ") for r in (f["recruit"], f["others_recruit"])):
+            advice["compare"] += f" 채용 방식은 수집한 공고 기준으로 {company} {f['recruit']}건, 다른 기업 {f['others_recruit']}건이에요."
         return advice
     except Exception:
         logger.exception("회사 조언 생성 실패 (company=%s, job_family=%s)", company, job_family)

@@ -157,6 +157,7 @@ class CompanyComparison(BaseModel):
     composition: str
     skills: list[SkillRow]
     gongchae_months: str
+    recruit: str
     gongchae: list[GongchaeRecord] = []
 
 
