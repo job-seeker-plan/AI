@@ -3,3 +3,5 @@
 .venv*/
 __pycache__/
 *.py[cod]
+# 수집 공고 원문(공개 저장소에 올리지 않음). 팀원에게 파일로 전달
+app/hiring_agent/data/collected_postings.json

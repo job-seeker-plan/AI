@@ -1,0 +1,9 @@
+[
+  {"company": "LG전자", "start_date": "2026-08-24", "end_date": "2026-09-13", "source_name": "링커리어 공고", "source_url": "https://linkareer.com/activity/344996"},
+  {"company": "네이버", "start_date": "2023-03-29", "end_date": "2023-04-10", "source_name": "네이버 보도자료", "source_url": "https://navercorp.com/media/pressReleasesDetail?seq=31099"},
+  {"company": "네이버", "start_date": "2024-03-05", "end_date": "2024-03-18", "source_name": "네이버 보도자료", "source_url": "https://navercorp.com/media/pressReleasesDetail?seq=31630"},
+  {"company": "네이버", "start_date": "2025-03-05", "end_date": "2025-03-17", "source_name": "링커리어 공고", "source_url": "https://linkareer.com/activity/227945"},
+  {"company": "카카오", "start_date": "2021-08-19", "end_date": "2021-09-06", "source_name": "CEO스코어데일리", "source_url": "https://ceoscoredaily.com/page/view/2021081910251899504"},
+  {"company": "카카오", "start_date": "2022-09-01", "end_date": "2022-09-19", "source_name": "카카오 보도자료", "source_url": "https://www.kakaocorp.com/page/detail/9779"},
+  {"company": "카카오", "start_date": "2025-09-08", "end_date": "2025-09-28", "source_name": "뉴시스", "source_url": "https://www.newsis.com/view/NISX20250903_0003313567"}
+]
