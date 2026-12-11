@@ -15,9 +15,12 @@ JD 근거 검색이 같은 파일을 읽는다. 신입 공채 일정(data/gongch
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
-DATA_PATH = Path(__file__).parent / "data" / "collected_postings.json"
+# 공고 파일은 .gitignore 대상이라 이미지에 없다. 배포 환경(Render Secret File 등)에서는
+# COLLECTED_POSTINGS_PATH로 위치를 지정한다(예: /etc/secrets/collected_postings.json).
+DATA_PATH = Path(os.getenv("COLLECTED_POSTINGS_PATH") or Path(__file__).parent / "data" / "collected_postings.json")
 GONGCHAE_PATH = Path(__file__).parent / "data" / "gongchae_history.json"
 
 # 대분류 -> 잡코리아 세부 직무. FE의 hiringJobCategories(constants.tsx)와 같이 고칠 것.
