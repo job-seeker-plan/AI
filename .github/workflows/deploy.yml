@@ -1,8 +1,8 @@
 name: Deploy to k3s
 
+# GCP 프로젝트 결제가 비활성화돼 Render로 옮겼다. 자동 실행은 끄고 수동 실행만 남겨 둔다.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   id-token: write
